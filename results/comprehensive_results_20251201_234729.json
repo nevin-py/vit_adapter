@@ -1,0 +1,283 @@
+{
+  "config": {
+    "seeds": [
+      42
+    ],
+    "n_way": 5,
+    "k_shot": 1,
+    "q_query": 15,
+    "train_episodes": 20,
+    "eval_episodes": 10,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "temperature": 10.0,
+    "vit_adapter_dim": 64,
+    "lora_rank": 8,
+    "resnet_adapter_reduction": 16
+  },
+  "baselines": {
+    "vit": 96.0,
+    "resnet": 48.53333333333333
+  },
+  "experiments": {
+    "vit": {
+      "cub": {
+        "baseline": {
+          "task_acc_mean": 92.93333333333334,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 95.46666666666667,
+          "retention_acc_std": 0.0,
+          "retention_pct": 99.44444444444444,
+          "forgetting": 0.5333333333333314,
+          "n_params": 0
+        },
+        "adapters": {
+          "task_acc_mean": 89.73333333333333,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 96.93333333333334,
+          "retention_acc_std": 0.0,
+          "retention_pct": 100.97222222222223,
+          "forgetting": -0.9333333333333371,
+          "n_params": 595200
+        },
+        "lora": {
+          "task_acc_mean": 93.86666666666666,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 94.93333333333334,
+          "retention_acc_std": 0.0,
+          "retention_pct": 98.8888888888889,
+          "forgetting": 1.0666666666666629,
+          "n_params": 73728
+        },
+        "bitfit": {
+          "task_acc_mean": 93.46666666666667,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 94.53333333333333,
+          "retention_acc_std": 0.0,
+          "retention_pct": 98.47222222222223,
+          "forgetting": 1.4666666666666686,
+          "n_params": 51456
+        },
+        "finetune": {
+          "task_acc_mean": 63.6,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 60.13333333333333,
+          "retention_acc_std": 0.0,
+          "retention_pct": 62.638888888888886,
+          "forgetting": 35.86666666666667,
+          "n_params": 7098624
+        }
+      },
+      "flowers": {
+        "baseline": {
+          "task_acc_mean": 93.46666666666667,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 93.86666666666666,
+          "retention_acc_std": 0.0,
+          "retention_pct": 97.77777777777777,
+          "forgetting": 2.13333333333334,
+          "n_params": 0
+        },
+        "adapters": {
+          "task_acc_mean": 99.46666666666667,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 97.6,
+          "retention_acc_std": 0.0,
+          "retention_pct": 101.66666666666667,
+          "forgetting": -1.5999999999999943,
+          "n_params": 595200
+        },
+        "lora": {
+          "task_acc_mean": 99.06666666666666,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 96.53333333333333,
+          "retention_acc_std": 0.0,
+          "retention_pct": 100.55555555555556,
+          "forgetting": -0.5333333333333314,
+          "n_params": 73728
+        },
+        "bitfit": {
+          "task_acc_mean": 99.46666666666667,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 96.26666666666667,
+          "retention_acc_std": 0.0,
+          "retention_pct": 100.27777777777777,
+          "forgetting": -0.2666666666666657,
+          "n_params": 51456
+        },
+        "finetune": {
+          "task_acc_mean": 69.46666666666667,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 82.26666666666667,
+          "retention_acc_std": 0.0,
+          "retention_pct": 85.69444444444444,
+          "forgetting": 13.733333333333334,
+          "n_params": 7098624
+        }
+      },
+      "aircraft": {
+        "baseline": {
+          "task_acc_mean": 42.666666666666664,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 93.73333333333333,
+          "retention_acc_std": 0.0,
+          "retention_pct": 97.6388888888889,
+          "forgetting": 2.2666666666666657,
+          "n_params": 0
+        },
+        "adapters": {
+          "task_acc_mean": 56.0,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 93.2,
+          "retention_acc_std": 0.0,
+          "retention_pct": 97.08333333333333,
+          "forgetting": 2.799999999999997,
+          "n_params": 595200
+        },
+        "lora": {
+          "task_acc_mean": 47.46666666666667,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 93.86666666666666,
+          "retention_acc_std": 0.0,
+          "retention_pct": 97.77777777777777,
+          "forgetting": 2.13333333333334,
+          "n_params": 73728
+        },
+        "bitfit": {
+          "task_acc_mean": 49.6,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 95.33333333333333,
+          "retention_acc_std": 0.0,
+          "retention_pct": 99.30555555555554,
+          "forgetting": 0.6666666666666714,
+          "n_params": 51456
+        },
+        "finetune": {
+          "task_acc_mean": 49.733333333333334,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 54.4,
+          "retention_acc_std": 0.0,
+          "retention_pct": 56.666666666666664,
+          "forgetting": 41.6,
+          "n_params": 7098624
+        }
+      }
+    },
+    "resnet": {
+      "cub": {
+        "baseline": {
+          "task_acc_mean": 45.6,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 41.86666666666667,
+          "retention_acc_std": 0.0,
+          "retention_pct": 86.26373626373628,
+          "forgetting": 6.666666666666664,
+          "n_params": 0
+        },
+        "adapters": {
+          "task_acc_mean": 56.8,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 73.33333333333333,
+          "retention_acc_std": 0.0,
+          "retention_pct": 151.0989010989011,
+          "forgetting": -24.799999999999997,
+          "n_params": 2516832
+        },
+        "bitfit": {
+          "task_acc_mean": 25.066666666666666,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 30.133333333333333,
+          "retention_acc_std": 0.0,
+          "retention_pct": 62.087912087912095,
+          "forgetting": 18.4,
+          "n_params": 26560
+        },
+        "finetune": {
+          "task_acc_mean": 36.666666666666664,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 39.86666666666667,
+          "retention_acc_std": 0.0,
+          "retention_pct": 82.14285714285714,
+          "forgetting": 8.666666666666664,
+          "n_params": 22063104
+        }
+      },
+      "flowers": {
+        "baseline": {
+          "task_acc_mean": 48.666666666666664,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 46.266666666666666,
+          "retention_acc_std": 0.0,
+          "retention_pct": 95.32967032967034,
+          "forgetting": 2.2666666666666657,
+          "n_params": 0
+        },
+        "adapters": {
+          "task_acc_mean": 41.733333333333334,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 46.53333333333333,
+          "retention_acc_std": 0.0,
+          "retention_pct": 95.87912087912088,
+          "forgetting": 2.0,
+          "n_params": 2516832
+        },
+        "bitfit": {
+          "task_acc_mean": 22.666666666666668,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 24.266666666666666,
+          "retention_acc_std": 0.0,
+          "retention_pct": 50.0,
+          "forgetting": 24.266666666666666,
+          "n_params": 26560
+        },
+        "finetune": {
+          "task_acc_mean": 33.86666666666667,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 27.333333333333332,
+          "retention_acc_std": 0.0,
+          "retention_pct": 56.318681318681314,
+          "forgetting": 21.2,
+          "n_params": 22063104
+        }
+      },
+      "aircraft": {
+        "baseline": {
+          "task_acc_mean": 31.466666666666665,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 58.8,
+          "retention_acc_std": 0.0,
+          "retention_pct": 121.15384615384616,
+          "forgetting": -10.266666666666666,
+          "n_params": 0
+        },
+        "adapters": {
+          "task_acc_mean": 30.8,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 50.266666666666666,
+          "retention_acc_std": 0.0,
+          "retention_pct": 103.57142857142858,
+          "forgetting": -1.7333333333333343,
+          "n_params": 2516832
+        },
+        "bitfit": {
+          "task_acc_mean": 23.066666666666666,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 25.466666666666665,
+          "retention_acc_std": 0.0,
+          "retention_pct": 52.472527472527474,
+          "forgetting": 23.066666666666666,
+          "n_params": 26560
+        },
+        "finetune": {
+          "task_acc_mean": 26.933333333333334,
+          "task_acc_std": 0.0,
+          "retention_acc_mean": 35.333333333333336,
+          "retention_acc_std": 0.0,
+          "retention_pct": 72.80219780219781,
+          "forgetting": 13.199999999999996,
+          "n_params": 22063104
+        }
+      }
+    }
+  }
+}

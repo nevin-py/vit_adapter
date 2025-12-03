@@ -1,0 +1,65 @@
+# ViT + Adapter Few-Shot Learning Configuration
+
+# Model settings
+model:
+  name: "vit_base_patch16_224"
+  pretrained: true
+  num_classes: 40  # Mini-ImageNet training classes (our subset)
+  image_size: 224
+  patch_size: 16
+  
+# Adapter settings
+adapter:
+  enabled: true
+  hidden_dim: 64  # Bottleneck dimension (much smaller than ViT hidden dim)
+  dropout: 0.1
+  scale: 1.0  # Scaling factor for adapter output
+  position: "after_attention"  # or "after_ffn" or "both"
+
+# Few-shot settings
+few_shot:
+  n_way: 5  # Number of classes per episode
+  k_shot: 1  # Support samples per class (1-shot or 5-shot)
+  q_query: 15  # Query samples per class
+  num_episodes_train: 100  # Episodes per epoch
+  num_episodes_val: 600
+  num_episodes_test: 600
+
+# Training settings
+training:
+  epochs: 100
+  batch_size: 1  # Usually 1 episode per batch for few-shot
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  warmup_epochs: 5
+  
+  # Adapter-only training (freeze ViT backbone)
+  freeze_backbone: true
+  train_adapter_only: true
+
+# Data settings
+data:
+  dataset: "mini_imagenet"
+  data_root: "./data/mini_imagenet"
+  num_workers: 4
+  pin_memory: true
+  
+  # Augmentation
+  augmentation:
+    random_crop: true
+    horizontal_flip: true
+    color_jitter: true
+    normalize: true
+
+# Logging
+logging:
+  log_dir: "./logs"
+  save_dir: "./checkpoints"
+  log_interval: 10
+  save_interval: 10
+
+# Device
+device: "cuda"
+seed: 42

@@ -1,0 +1,64 @@
+# RTX 3050 optimized configuration (4GB VRAM)
+# Uses smaller image size and reduced query samples for memory efficiency
+
+# Model settings - using smaller ViT
+model:
+  name: "vit_small_patch16_224"  # Smaller model (~22M params vs 86M)
+  pretrained: true
+  num_classes: 40  # Our Mini-ImageNet subset
+  image_size: 224
+  patch_size: 16
+  
+# Adapter settings - smaller to match smaller ViT
+adapter:
+  enabled: true
+  hidden_dim: 32  # Smaller bottleneck for small ViT (384 -> 32 -> 384)
+  dropout: 0.1
+  scale: 1.0
+  position: "after_attention"  # Only after attention to save memory
+
+# Few-shot settings - reduced for memory
+few_shot:
+  n_way: 5
+  k_shot: 1
+  q_query: 5  # Reduced from 15 to 5 for memory
+  num_episodes_train: 100
+  num_episodes_val: 300  # Reduced for faster validation
+  num_episodes_test: 600
+  temperature: 10.0  # Temperature scaling for prototypical networks
+  distance_metric: "euclidean"
+
+# Training settings
+training:
+  epochs: 50  # Fewer epochs
+  batch_size: 1
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  warmup_epochs: 3
+  freeze_backbone: true
+  train_adapter_only: true
+
+# Data settings
+data:
+  dataset: "mini_imagenet"
+  data_root: "./data/mini_imagenet"
+  num_workers: 2  # Reduced workers
+  pin_memory: true
+  augmentation:
+    random_crop: true
+    horizontal_flip: true
+    color_jitter: false  # Disabled for speed
+    normalize: true
+
+# Logging
+logging:
+  log_dir: "./logs"
+  save_dir: "./checkpoints"
+  log_interval: 10
+  save_interval: 10
+
+# Device
+device: "cuda"
+seed: 42

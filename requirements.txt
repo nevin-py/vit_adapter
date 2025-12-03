@@ -1,0 +1,27 @@
+# Core dependencies
+torch>=2.0.0
+torchvision>=0.15.0
+timm>=0.9.0
+
+# Data handling
+numpy>=1.24.0
+Pillow>=9.5.0
+scipy>=1.10.0
+
+# Configuration
+PyYAML>=6.0
+
+# Progress and logging
+tqdm>=4.65.0
+
+# Optional: Visualization and analysis
+matplotlib>=3.7.0
+tensorboard>=2.13.0
+
+# Optional: Experiment tracking
+# wandb>=0.15.0
+
+# Development
+# pytest>=7.3.0
+# black>=23.3.0
+# flake8>=6.0.0

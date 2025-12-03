@@ -1,0 +1,64 @@
+# CUB-200 with RANDOM INIT (no pretraining)
+# This will show adapters can learn useful features from scratch!
+
+# Model settings - NO PRETRAINING
+model:
+  name: "vit_small_patch16_224"
+  pretrained: false  # <-- KEY: Random initialization!
+  num_classes: 100
+  image_size: 224
+  patch_size: 16
+  
+# Adapter settings - train these to learn features
+adapter:
+  enabled: true
+  hidden_dim: 64  # Larger adapters since we need to learn more
+  dropout: 0.1
+  scale: 1.0
+  position: "after_attention"
+
+# Few-shot settings
+few_shot:
+  n_way: 5
+  k_shot: 1
+  q_query: 5
+  num_episodes_train: 200  # More episodes for learning
+  num_episodes_val: 200
+  num_episodes_test: 600
+  temperature: 10.0
+  distance_metric: "euclidean"
+
+# Training settings - train MORE since starting from scratch
+training:
+  epochs: 100  # More epochs needed
+  batch_size: 1
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  warmup_epochs: 5
+  freeze_backbone: true  # Still freeze backbone, only train adapters
+  train_adapter_only: true
+
+# Data settings
+data:
+  dataset: "cub_200"
+  data_root: "./data/cub_200"
+  num_workers: 2
+  pin_memory: true
+  augmentation:
+    random_crop: true
+    horizontal_flip: true
+    color_jitter: true  # More augmentation
+    normalize: true
+
+# Logging
+logging:
+  log_dir: "./logs"
+  save_dir: "./checkpoints"
+  log_interval: 10
+  save_interval: 10
+
+# Device
+device: "cuda"
+seed: 42

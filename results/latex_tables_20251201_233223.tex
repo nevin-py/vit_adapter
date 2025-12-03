@@ -1,0 +1,58 @@
+% Auto-generated LaTeX tables
+
+% ViT-Small/16 Results
+\begin{table}[t]
+\centering
+\caption{ViT-Small/16 few-shot learning with catastrophic forgetting evaluation. Baseline Mini-ImageNet: 94.7\%.}
+\label{tab:vit_results}
+\begin{tabular}{llccccc}
+\toprule
+Dataset & Method & Params & Task Acc & Retention & Retained\% \\
+\midrule
+\multirow{5}{*}{CUB-200} & Baseline & 0 & $94.0 \pm 0.1$ & $94.7 \pm 0.3$ & 100.0\% \\
+ & Adapters & 595,200 & $92.2 \pm 0.9$ & $90.3 \pm 1.7$ & 95.3\% \\
+ & Lora & 73,728 & $20.0 \pm 0.0$ & $20.0 \pm 0.0$ & 21.1\% \\
+ & Bitfit & 51,456 & $95.0 \pm 0.4$ & $89.3 \pm 0.9$ & 94.3\% \\
+ & Finetune & 7,098,624 & $76.3 \pm 0.9$ & $41.6 \pm 0.6$ & 43.9\% \\
+\midrule
+\multirow{5}{*}{Flowers-102} & Baseline & 0 & $95.1 \pm 0.3$ & $94.9 \pm 0.5$ & 100.2\% \\
+ & Adapters & 595,200 & $87.8 \pm 2.0$ & $87.3 \pm 1.3$ & 92.2\% \\
+ & Lora & 73,728 & $20.0 \pm 0.0$ & $20.0 \pm 0.0$ & 21.1\% \\
+ & Bitfit & 51,456 & $96.3 \pm 0.3$ & $88.9 \pm 1.6$ & 93.9\% \\
+ & Finetune & 7,098,624 & $64.3 \pm 1.9$ & $38.6 \pm 2.1$ & 40.7\% \\
+\midrule
+\multirow{5}{*}{Aircraft} & Baseline & 0 & $44.7 \pm 0.6$ & $94.5 \pm 0.1$ & 99.8\% \\
+ & Adapters & 595,200 & $75.6 \pm 0.6$ & $75.8 \pm 1.4$ & 80.1\% \\
+ & Lora & 73,728 & $20.0 \pm 0.0$ & $20.0 \pm 0.0$ & 21.1\% \\
+ & Bitfit & 51,456 & $65.7 \pm 0.2$ & $76.3 \pm 7.1$ & 80.5\% \\
+ & Finetune & 7,098,624 & $63.5 \pm 1.1$ & $32.1 \pm 2.0$ & 33.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ResNet-50 Results
+\begin{table}[t]
+\centering
+\caption{ResNet-50 few-shot learning with catastrophic forgetting evaluation. Baseline Mini-ImageNet: 47.7\%.}
+\label{tab:resnet_results}
+\begin{tabular}{llccccc}
+\toprule
+Dataset & Method & Params & Task Acc & Retention & Retained\% \\
+\midrule
+\multirow{5}{*}{CUB-200} & Baseline & 0 & $43.7 \pm 0.2$ & $47.9 \pm 0.5$ & 100.3\% \\
+ & Adapters & 2,516,832 & $74.0 \pm 0.7$ & $50.5 \pm 0.8$ & 105.8\% \\
+ & Bitfit & 26,560 & $40.8 \pm 1.0$ & $54.0 \pm 1.7$ & 113.1\% \\
+ & Finetune & 22,063,104 & $76.9 \pm 0.8$ & $55.7 \pm 1.8$ & 116.8\% \\
+\midrule
+\multirow{5}{*}{Flowers-102} & Baseline & 0 & $38.6 \pm 0.4$ & $49.0 \pm 0.9$ & 102.6\% \\
+ & Adapters & 2,516,832 & $59.3 \pm 2.0$ & $40.0 \pm 1.9$ & 83.7\% \\
+ & Bitfit & 26,560 & $38.0 \pm 1.4$ & $36.7 \pm 1.7$ & 76.8\% \\
+ & Finetune & 22,063,104 & $69.9 \pm 0.4$ & $50.7 \pm 0.8$ & 106.2\% \\
+\midrule
+\multirow{5}{*}{Aircraft} & Baseline & 0 & $34.3 \pm 0.3$ & $48.6 \pm 0.5$ & 101.8\% \\
+ & Adapters & 2,516,832 & $63.6 \pm 0.5$ & $39.5 \pm 2.0$ & 82.7\% \\
+ & Bitfit & 26,560 & $27.8 \pm 0.5$ & $43.4 \pm 1.9$ & 91.0\% \\
+ & Finetune & 22,063,104 & $69.2 \pm 1.6$ & $38.9 \pm 1.0$ & 81.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}

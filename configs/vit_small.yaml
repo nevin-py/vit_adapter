@@ -1,0 +1,61 @@
+# Small ViT configuration for faster experiments
+
+# Model settings - using smaller ViT
+model:
+  name: "vit_small_patch16_224"  # Smaller model
+  pretrained: true
+  num_classes: 64
+  image_size: 224
+  patch_size: 16
+  
+# Adapter settings - smaller to match smaller ViT
+adapter:
+  enabled: true
+  hidden_dim: 32  # Smaller bottleneck for small ViT
+  dropout: 0.1
+  scale: 1.0
+  position: "both"
+
+# Few-shot settings
+few_shot:
+  n_way: 5
+  k_shot: 1
+  q_query: 15
+  num_episodes_train: 100
+  num_episodes_val: 600
+  num_episodes_test: 600
+
+# Training settings
+training:
+  epochs: 100
+  batch_size: 1
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  warmup_epochs: 5
+  freeze_backbone: true
+  train_adapter_only: true
+
+# Data settings
+data:
+  dataset: "mini_imagenet"
+  data_root: "./data/mini_imagenet"
+  num_workers: 4
+  pin_memory: true
+  augmentation:
+    random_crop: true
+    horizontal_flip: true
+    color_jitter: true
+    normalize: true
+
+# Logging
+logging:
+  log_dir: "./logs"
+  save_dir: "./checkpoints"
+  log_interval: 10
+  save_interval: 10
+
+# Device
+device: "cuda"
+seed: 42

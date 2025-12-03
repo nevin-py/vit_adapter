@@ -1,0 +1,64 @@
+# CUB-200 configuration for RTX 3050 (4GB VRAM)
+# Fine-grained bird classification - harder than Mini-ImageNet!
+
+# Model settings
+model:
+  name: "vit_small_patch16_224"
+  pretrained: true
+  num_classes: 100  # 100 train classes in CUB
+  image_size: 224
+  patch_size: 16
+  
+# Adapter settings
+adapter:
+  enabled: true
+  hidden_dim: 32
+  dropout: 0.1
+  scale: 1.0
+  position: "after_attention"
+
+# Few-shot settings
+few_shot:
+  n_way: 5
+  k_shot: 1
+  q_query: 5
+  num_episodes_train: 100
+  num_episodes_val: 300
+  num_episodes_test: 600
+  temperature: 10.0
+  distance_metric: "euclidean"
+
+# Training settings
+training:
+  epochs: 50
+  batch_size: 1
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  warmup_epochs: 3
+  freeze_backbone: true
+  train_adapter_only: true
+
+# Data settings
+data:
+  dataset: "cub_200"
+  data_root: "./data/cub_200"
+  num_workers: 2
+  pin_memory: true
+  augmentation:
+    random_crop: true
+    horizontal_flip: true
+    color_jitter: false
+    normalize: true
+
+# Logging
+logging:
+  log_dir: "./logs"
+  save_dir: "./checkpoints"
+  log_interval: 10
+  save_interval: 10
+
+# Device
+device: "cuda"
+seed: 42
